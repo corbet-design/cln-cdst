@@ -2,61 +2,66 @@
 
 ## 1. What this category decides, and its border
 
-`cdst` describes **how prose is written** across every generator that outputs words: essence, stance, address, prose craft, lexicon, and tone-bearing mechanics.
+`cdst` decides **how we write** (`written-for`: `prose`, `ui`, `spoken`, or `sung`): essence, stance, address, craft, lexicon, and mechanics. Neighbours own:
 
-It stops at the borders of its neighbours:
-
-- **Brand** (`cdsb`): enduring character adjectives across media, marks, colours, and typefaces.
-- **Humour** (`cdsh`): joke mechanism, sharpness, target, and taboos.
-- **Voices** (`cdsv`): how a voice sounds when spoken (pitch, pace, breath). Which words it says is tone (`cdst`).
-- **Stories** (`cdss`) and **Outlines** (`cdso`): what is told and in which order of parts.
-- **Visual layout** (`cdsl`, `cdsp`, `cdsd`, `cdsu`): grids, typography, and spacing.
-- **Generators**: which model or tool produces the text per request.
+- **Brand** (`cdsb`): character, marks, colours, typefaces.
+- **Humour** (`cdsh`): joke mechanism, sharpness, target, taboos.
+- **Voices** (`cdsv`): spoken acoustics (pitch, pace, breath, pauses).
+- **Stories** (`cdss`), **Outlines** (`cdso`): plot/focalization (`cdss`), structure/budgets (`cdso`).
+- **Layout** (`cdsl`, `cdsp`, `cdsd`, `cdsu`), **Generators**: grids, UI, model/tool choice.
 
 ## 2. Where to start
 
-Fill in `essence` (`character`, `signature`, `never`) first for a usable entry. When expanding into `stance`, start with `formality`, `warmth`, `enthusiasm`, `respect`, and `directness`. Even when two tones match in formality and average sentence length, readers recognise them apart by `signature`, `sentence-structure` (parataxis vs. hypotaxis), `sentence-rhythm`, `concreteness`, and `aside-marks`.
+Fill `essence` (`character`, `signature`, `never`) first, then `stance` and `written-for` (adding `line-syllables` and `rhyme` for `sung`). Even when formality and length match, `signature`, `sentence-structure`, `sentence-rhythm`, `concreteness`, and `aside-marks` separate tones.
 
 ## 3. How to describe one well
 
-- **Fields** hold crisp choices and measurable bounds (`sentence-length = 16`, `contractions = "never"`, `prefer-words = ["utilize -> use"]`).
-- **Be specific, not vague:** prompting guides across makers agree that bare adjectives ("be clear", "sound professional") drift. Pair `character` with concrete bounds (`sentence-length`, `concreteness`, `list-use`).
-- **Say what to do, not only what not to:** negative rules (`never`) work best when paired with positive alternatives (`prefer-words` or positive guidance in `words.md`), because bare "do not" instructions frequently misfire. Avoid contradictions between fields and `words.md`, and match your own prose in `words.md` to the target formatting.
-- **`words.md`** holds what fields cannot pin down: sentence cadence nuances, greeting and sign-off habits, exceptions (such as positive vs. negative contractions, or when passive voice is right), and micro-rules such as serial commas, date formats, and acronym expansion.
-- **Examples** (`examples/<name>/`) show how the fields combine in real text. Makers consistently find 3–5 varied, consistently formatted examples more reliable than prose rules alone. Pick short passages, heading pairs, or error notices, plus counter-examples (`like = false`) for traps to avoid. Every `example.toml` must state in `note` *what* to copy or reject and *what to ignore* (for instance: `"Paratactic clauses, concrete verbs, no em-dashes; ignore the product names."`).
+- **Fields** hold crisp choices and bounds (`sentence-length = 16`, `contractions = "never"`, `prefer-words = ["utilize -> use"]`); bare adjectives ("clear", "professional") drift.
+- **Pair `never` with positive guidance:** bare prohibitions often misfire; pair with `prefer-words` or `words.md`, matching `words.md`'s prose to the target style.
+- **`words.md`** holds cadence habits, greetings/sign-offs, exceptions (positive vs. negative contractions, passive cases), and micro-rules (serial commas, date formats, acronym expansion).
+- **Examples** (`examples/<name>/`): prompting guides find 3–5 varied, consistent passages (plus `like = false` traps) steer models better than rules; `note` says what to copy or reject and ignore (`"Paratactic clauses, concrete verbs; ignore names."`).
+
+### Craft, when to break it, and typical mistakes
+
+| Kind | Why and how | Break it when | Spot mistakes |
+|---|---|---|---|
+| **App / UI** (`wegoplace`, `fleet`) | Lead with what changed or why an item is here, keep one plain verb style across steps and logs, state unconfirmed facts and dropped connections honestly (never claim failure when an action may have landed), and avoid repeating adjacent live values. | Stay quiet when the screen shows the result. | Generic sentences fit for any item, repeated dates/counts, raw command names, false failure claims on drops. |
+| **Errors** (`wegoplace`, `fleet`) | Name *what failed* and *what is accepted or next* (limits, waits, another way) in plain words, reporting all row failures with fixes. | Security gates return one non-disclosing refusal for missing, expired, or forbidden records while keeping recovery wording. | Bare codes (`400`, `bad days`) or repeating the code as the message. |
+| **Spoken** (`msa-brief`, `msa-making-of`, `one-shot`) | Open on the first point with no greeting, sign-off, or selling; write whole spoken sentences saying *what* and *why*; write numbers and acronyms as said. | Use staccato fragments for punch or paired visual beats. | Read aloud as to a friend: chained fragments, triplets, `"not X, but Y"`, announcement lines, symbols/filenames, summary closers. |
+| **Lyrics** (`one-shot`) | Singability beats precision: `3–4` beats (`one-shot` starting point), even lines (`6–10` syllables starting point, within `1–2` across verses), stress on beats, true/close `rhyme`, open vowels (`oh`, `ah`, `ay`, `ee`) on held notes, newcomer clarity; keep specialist codes in visuals/notes. | Leave a hook or punch unrhymed; use chant repetition or dense rap/patter by genre. | Read to a beat, then strip rhymes as prose: reporter lists of names/numbers, leaked brief labels, forced inversions, identical rhymes, closed vowels or consonant pile-ups on held notes, chorus hiding topic. |
 
 ## 4. Sublevels and shared entries
 
-- **Sublevels** (`entries/<name>/<sublevel>/`) record situational shifts while keeping `identity = true` fields (`character`, `signature`, `never`, `formality`, `respect`, `address-form`, `sentence-structure`, `sentence-rhythm`, `vocabulary`, `concreteness`, `prefer-words`, `aside-marks`). Typical sublevels are `error-message`, `release-note`, `legal`, or a locale variant such as `fr-fr` setting `language-tag = "fr-FR"`.
-- **Shared entries** (`shared/<name>/`) hold reusable modifiers (`ada + terse`, `ada + empathetic`).
+- **Sublevels** (`entries/<name>/<sublevel>/`) record situational shifts keeping `identity = true` fields intact (`error-message`, `release-note`, `legal`, `de-ch`).
+- **Shared entries** (`shared/<name>/`) hold reusable modifiers (`ada + terse`, `ada + empathetic`, `ada + spoken`, `ada + sung`, `ada + error-message`), omitting `identity = true` fields.
 
 ## 5. Mixing
 
-Mixing entries of `cdst` ("like Ada and Berta, a bit like Claudia", or "Ada, but warmer") produces a new coherent voice in a trial (`from` records the sources); it is never a mechanical blend.
+Mixing entries ("like Ada and Berta, a bit like Claudia", or "Ada, but warmer") makes a new trial (`from` names sources); never blend mechanically.
 
-- **Can lie in between:** `stance` spectra (`formality`, `warmth`, `enthusiasm`, `respect`, `directness`, `certainty`), `sentence-length`, `paragraph-length`, `concreteness`, and `figurative-language`.
-- **Must be taken whole from one:** `address` (`speaker`, `reader`, `address-form`, `language-tag`), `grammatical-voice`, `tense`, `sentence-structure`, `sentence-rhythm`, `vocabulary` (or keep `everyday` and list narrow terms in `words.md`), `contractions`, `prefer-words`, and `mechanics` (`aside-marks`, `heading-case`, `list-use`, `emphasis`, `exclamation-marks`, `emoji`).
-- **What goes wrong:** *register whiplash* (formal syntax paired with casual slang or emoji) and *averaging to blandness* (flattening every field to `neutral`/`balanced` until the voice loses its edge).
-- **`character`, `signature`, and `never`:** re-select the 2–4 adjectives that describe the resulting balance, write a **new `signature`** naming what holds the mix together rather than concatenating old tags, and take the **union of the parents' `never` bans** unless a ban is explicitly dropped in the trial.
-- **How a single adjective moves fields:** `"warmer"` moves `warmth` toward `warm`/`empathetic`, softens `directness` (`terse` -> `direct` or `cushioned`), allows `contractions`, and nudges `formality` toward `conversational` without changing `concreteness` or `sentence-structure`. `"Crisper"` shortens `sentence-length`, tightens `directness` toward `terse`, moves `sentence-structure` toward `paratactic`, `concreteness` toward `concrete`, and `grammatical-voice` to `active`.
+- **In between:** `stance` spectra, `sentence-length`, `paragraph-length`, `line-syllables` (compatible metres), `concreteness`, `figurative-language`.
+- **Taken whole:** `address`, `written-for`, `rhyme`, `grammatical-voice`, `tense`, `sentence-structure`, `sentence-rhythm`, `vocabulary` (or `everyday` plus terms in `words.md`), `contractions`, `prefer-words`, `mechanics`.
+- **Traps:** *register whiplash* (formal syntax with slang/emoji) and *averaging to blandness* (flattening all fields to `neutral`/`balanced`).
+- **`essence`:** pick 2–4 `character` adjectives, write a **new `signature`**, and take the **union of parents' `never` bans** unless dropped in the trial.
+- **Single adjective shifts:** `"warmer"` moves `warmth` to `warm`/`empathetic`, softens `directness`, allows `contractions`, and nudges `formality` to `conversational` while keeping `concreteness` and `sentence-structure`. `"Crisper"` shortens `sentence-length`, tightens `directness` to `terse`, and shifts toward `paratactic`, `concrete`, and `active`.
 
 ## 6. Together with others
 
 | Appears with | Must agree | May contrast on purpose |
 |---|---|---|
-| Brand (`cdsb`) | `never` and `prefer-words` fit brand character; `language-tag` and `heading-case` align with naming | A sublevel (such as an error notice) may stay `matter-of-fact` under an upbeat brand |
-| Voices (`cdsv`) | `language-tag` with `cdsv.languages`; `sentence-length`/`sentence-structure` with spoken pace and breath; `formality`/`warmth` with `cdsv.delivery-mode` and `mood` | Dry, `matter-of-fact` wording read by a warm voice for understated humour |
-| Faces (`cdsf`), Motion (`cdsm`) | `formality` and `vocabulary` with apparent age and bearing; text length with cut rhythm (`cdsm.cut-rhythm`) | Youthful face speaking with `formal`, `respectful` authority |
-| Humour (`cdsh`) | `never` with `cdsh.never`; `respect` with `cdsh.sharpness` | `formal`, `matter-of-fact` prose paired with dry deadpan wit |
-| Stories (`cdss`), Outlines (`cdso`) | `speaker`/`reader` and `tense` with narrator and focalization; `paragraph-length`/`directness` with outline budget | Shifting `certainty` or `warmth` across outline parts while story holds steady |
-| Decks (`cdsd`), Keynotes (`cdsk`), Pages (`cdsp`), UI (`cdsu`) | `sentence-length`, `paragraph-length`, and `heading-case` fit slide lines, column measure, and UI density | `conversational`, `warm` prose inside stark minimal visual layouts (`cdsl`/`cdsp`) |
-| Looks (`cdsl`), Graphics (`cdsg`), Images (`cdsi`) | Prose mood fits visual `character`; `heading-case` and `language-tag` govern chart labels and outside captions (`cdsi.text-in-image` stays inside pictures) | Terse chart labels or deadpan captions over stylised or vivid pictures |
-| Journeys (`cdsj`) | `warmth`, `directness`, and `certainty` match step `mindset` and `feeling` across prompts and receipts | Shifting `formality` between web and mail steps |
-| Zound (`cdsz`) | Spoken or sung words live in `cdst` (`cdsz.vocals = ["none"]` on ambient beds) and prose mood fits bed `character` | Understated dry sound against rich prose |
+| Brand (`cdsb`) | `never` and `prefer-words` fit brand character; `language-tag` and `heading-case` align | Sublevels (e.g. error notice) staying `matter-of-fact` under an upbeat brand |
+| Voices (`cdsv`) | `language-tag` with `languages`; `sentence-length`/`sentence-structure` with pace and breath; `formality`/`warmth` with `delivery-mode` and `mood` | Dry, `matter-of-fact` prose read by a warm voice |
+| Faces (`cdsf`), Motion (`cdsm`) | `formality` and `vocabulary` with age and bearing; length with `cut-rhythm` | Youthful face speaking with `formal`, `respectful` authority |
+| Humour (`cdsh`) | `never` with `cdsh.never`; `respect` with `sharpness` | `formal`, `matter-of-fact` prose with deadpan wit |
+| Stories (`cdss`), Outlines (`cdso`) | `speaker`/`reader` and `tense` with narrator and focalization; `paragraph-length`/`directness` with budget | Shifting `certainty` or `warmth` across parts while story holds |
+| Decks (`cdsd`), Keynotes (`cdsk`), Pages (`cdsp`), UI (`cdsu`) | `sentence-length`, `paragraph-length`, `heading-case` fit slide lines, measure, and density | `conversational`, `warm` prose in stark minimal layouts (`cdsl`/`cdsp`) |
+| Looks (`cdsl`), Graphics (`cdsg`), Images (`cdsi`) | Mood fits visual `character`; `heading-case` and `language-tag` govern labels and captions (`cdsi.text-in-image` stays inside) | Terse chart labels or deadpan captions over vivid pictures |
+| Journeys (`cdsj`) | `warmth`, `directness`, `certainty` match step `mindset` and `feeling` across prompts/receipts | Shifting `formality` between web and mail |
+| Zound (`cdsz`) | Words live in `cdst` (`vocals = ["none"]` on beds); mood fits bed `character` | Dry sound under rich prose |
 
 ## 7. Sample (invented)
 
-This sample is invented and illustrates the format only. Do not create folders under `entries/` or `shared/`.
+This sample illustrates the format only. Do not create folders under `entries/` or `shared/`.
 
 ```toml
 # entries/sample/entry.toml (invented)
@@ -77,6 +82,7 @@ certainty = "assertive"
 speaker = "impersonal"
 reader = "second-person"
 language-tag = "en-GB"
+written-for = "prose"
 sentence-structure = "paratactic"
 sentence-rhythm = "varied"
 sentence-length = 16
@@ -98,6 +104,6 @@ emoji = "never"
 
 ## 8. This form follows ...
 
-- **Adopted schemes:** `VOICE.md` (`efeoncepro/voice.md`, Apache-2.0 — machine-readable brand-voice tokens: `personality.traits`, `register.formality`, `language.treatment`, `protected_terms`, `forbidden`, `emphasis`, `case`), Vale (`vale-cli/vale`, MIT — `substitution`, `capitalization`, and `metric` checks), NN/g's four dimensions, Microsoft/Google/Mailchimp style guides, W3C COGA & WCAG 2.2 SC 3.1.5, Digital.gov Plain Language, IETF RFC 5646, and Text Style Transfer (`arXiv:2011.00416`), stylometry, parataxis/pastiche, and Orwell.
-- **Prompting guides consulted:** Anthropic, OpenAI, Google AI Studio (Gemini), Meta Llama, Mistral, and PromptingGuide.ai (`list-use` and `emphasis` came from laying these beside the form).
-- **Where this form departs and why:** `VOICE.md`'s `beliefs[]` and brand character belong to `cdsb`; `audiences[]` and surface length limits belong to `cdso`, `cdsd`, `cdsp`, and sublevels; `treatment` (`tu`/`usted`/`vos`/`you`/`thou`) was broadened to `address-form` (`familiar`/`polite`) for German/French parity; joke craft (`funny vs. serious`) lives in `cdsh`. Per-model prompting syntax (XML tags, message roles, caching order, verbosity settings) is left to model profiles.
+- **Adopted:** `VOICE.md` (`efeoncepro/voice.md`, Apache-2.0), Vale (`vale-cli/vale`, MIT), NN/g, Microsoft/Google/Mailchimp guides, W3C COGA & WCAG 2.2 SC 3.1.5, Digital.gov Plain Language, IETF RFC 5646, Text Style Transfer (`arXiv:2011.00416`), stylometry, parataxis/pastiche, Orwell, `one-shot` (`craft/lyric.md`, `pipeline/1-lyric.md`, `tools/lyric.py`, `tendencies.md`, MIT), `most-satisfying-animation` (`brief/{BRIEF,MAKING-OF-REWORK}.md`, CC BY 4.0), `wegoplace` (`tools/refusals.mjs`, `src/trips/{access,links}.js`, `src/assistant/talk.js`, `src/mcp/guides/`, MIT), `fleet` (`web/copy.js`, MIT).
+- **Prompting guides:** Anthropic, OpenAI, Google AI Studio (Gemini), Meta Llama, Mistral, PromptingGuide.ai (`list-use`, `emphasis`).
+- **Departs:** `VOICE.md` `beliefs[]` and brand character belong to `cdsb`; `audiences[]` and surface limits to `cdso`, `cdsd`, `cdsp`, sublevels; `treatment` broadened to `address-form`; joke craft to `cdsh`; speech timing to `cdsv`/`cdsq`; check tools to `cdsq`; model syntax to model profiles. ISO 24495-1 returned HTTP 403 and was not cited.

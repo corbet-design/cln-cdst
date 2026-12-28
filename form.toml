@@ -2,7 +2,7 @@
 contract = 1
 category = "tone"
 shape = "fields"
-about = "How prose is written: essence, stance, address, prose craft, lexicon, and tone-bearing mechanics. Spoken delivery is voice (cdsv); jokes and taboos are humour (cdsh)."
+about = "How we write: essence, stance, address, writing craft, lexicon, and tone-bearing mechanics. Spoken delivery is voice (cdsv); jokes and taboos are humour (cdsh)."
 
 [[group]]
 id = "essence"
@@ -18,7 +18,7 @@ about = "Who speaks, who is spoken to, and in which language variant."
 
 [[group]]
 id = "craft"
-about = "Sentence architecture, rhythm, length, grammatical voice, and tense."
+about = "Written medium, sentence architecture, rhythm, length, rhyme, grammatical voice, and tense."
 
 [[group]]
 id = "lexicon"
@@ -145,10 +145,10 @@ type = "choice"
 open = true
 identity = false
 check = "model"
-source = ["hedging"]
+source = ["hedging", "wegoplace-guides"]
 values = [
   { id = "assertive", about = "unqualified statements and clear imperatives without hedging" },
-  { id = "balanced", about = "states established facts plainly and qualifies uncertain claims" },
+  { id = "balanced", about = "states established facts plainly and marks uncertain or unconfirmed claims clearly" },
   { id = "hedged", about = "uses cautious modifiers such as may, suggests, or appears to mark uncertainty" },
 ]
 
@@ -211,6 +211,22 @@ source = ["bcp47"]
 # --- craft ---
 
 [[field]]
+id = "written-for"
+group = "craft"
+about = "Whether words are meant to be read silently, scanned in an app interface, heard aloud once, or sung over music; shapes sentence completeness, symbol tolerance, and rhythm and singability (one-shot, msa-brief, msa-making-of, wegoplace, fleet)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["one-shot-lyric", "one-shot-lyric-stage", "one-shot-tendencies", "msa-brief", "msa-making-of", "wegoplace-guides", "wegoplace-talk", "wegoplace-refusals", "wegoplace-access", "fleet-copy"]
+values = [
+  { id = "prose", about = "continuous or structured writing read silently on a page or document" },
+  { id = "ui", about = "short app copy, status lines, and actionable error messages tied to on-screen controls" },
+  { id = "spoken", about = "scripts meant to be heard aloud once; whole spoken sentences, numbers and acronyms written as said, no unpronounceable raw symbols or filenames" },
+  { id = "sung", about = "lyrics meant to be sung over music; beat-aligned, singable lines shaped for voice over music" },
+]
+
+[[field]]
 id = "sentence-structure"
 group = "craft"
 about = "Whether clauses are placed side by side or nested in subordinate hierarchies (parataxis vs. hypotaxis)."
@@ -262,6 +278,33 @@ check = "code"
 source = ["w3c-coga", "vale-metric"]
 
 [[field]]
+id = "line-syllables"
+group = "craft"
+about = "Target syllable range per line for verse or sung lyrics so repeated sections fit the same melody (starting point from one-shot craft/lyric.md: [6, 10] syllables); omit for prose."
+type = "range"
+unit = "syllables"
+min = 1
+identity = false
+check = "code"
+source = ["one-shot-lyric", "one-shot-lyric-tool"]
+
+[[field]]
+id = "rhyme"
+group = "craft"
+about = "Whether and how lines rhyme; omit for unrhymed prose unless barring rhyme with none (one-shot craft/lyric.md, tools/lyric.py)."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["one-shot-lyric", "one-shot-lyric-stage", "one-shot-lyric-tool"]
+values = [
+  { id = "none", about = "unrhymed; avoids accidental rhymes" },
+  { id = "end", about = "true or close consonant-family rhymes at line ends (such as AABB or ABAB)" },
+  { id = "slant", about = "vowel-matched and near rhymes allowed at line ends" },
+  { id = "internal", about = "end rhymes paired with frequent internal and multisyllabic rhymes" },
+]
+
+[[field]]
 id = "grammatical-voice"
 group = "craft"
 about = "Active or passive grammatical voice (Plain Language, Mailchimp, W3C COGA, Orwell)."
@@ -301,9 +344,9 @@ type = "choice"
 open = true
 identity = true
 check = "model"
-source = ["w3c-coga", "wcag-reading", "plain-language", "tst-survey"]
+source = ["w3c-coga", "wcag-reading", "plain-language", "tst-survey", "one-shot-lyric"]
 values = [
-  { id = "everyday", about = "common, everyday words; explain any necessary term" },
+  { id = "everyday", about = "common, everyday words; any necessary insider term or reference is clear on first reading" },
   { id = "technical", about = "precise specialist or domain terminology, assuming a practitioner" },
   { id = "literary", about = "varied, evocative diction" },
 ]
@@ -603,3 +646,69 @@ id = "gemini-prompt"
 title = "Google AI Studio: Prompt design strategies"
 url = "https://aistudio.google.com/docs/prompting-strategies.md"
 about = "response format constraints, Verbosity and Tone controls in constraints blocks, and consistently formatted few-shot examples"
+
+[[source]]
+id = "one-shot-lyric"
+title = "Imaginative Prompting: one-shot lyric craft (MIT)"
+url = "https://github.com/Imaginative-Prompting/one-shot/blob/main/craft/lyric.md"
+about = "singability first, 6–10 syllable lines, open vowels on held notes, beat alignment, and avoiding reporter lyrics"
+
+[[source]]
+id = "one-shot-lyric-stage"
+title = "Imaginative Prompting: one-shot lyric stage workflow (MIT)"
+url = "https://github.com/Imaginative-Prompting/one-shot/blob/main/pipeline/1-lyric.md"
+about = "deliberate unrhymed hooks or punches, and respelling numbers and acronyms as spoken"
+
+[[source]]
+id = "one-shot-lyric-tool"
+title = "Imaginative Prompting: one-shot lyric.py checker (MIT)"
+url = "https://github.com/Imaginative-Prompting/one-shot/blob/main/tools/lyric.py"
+about = "consonant-family close rhymes, identical rhymes, syllable outlier bounds, and dense name/number line checks"
+
+[[source]]
+id = "one-shot-tendencies"
+title = "Imaginative Prompting: one-shot model tendency catalogue (MIT)"
+url = "https://github.com/Imaginative-Prompting/one-shot/blob/main/tendencies.md"
+about = "named story and lyric failure modes: frame device, singing the brief, reporter's lyric, writing to write, clever chorus"
+
+[[source]]
+id = "msa-brief"
+title = "Imaginative Prompting: most-satisfying-animation competition brief (CC BY 4.0)"
+url = "https://github.com/Imaginative-Prompting/most-satisfying-animation/blob/main/brief/BRIEF.md"
+about = "spoken VO rules: open on the first point with no greeting, sign-off, or selling, and avoid filenames, symbols, and abbreviations"
+
+[[source]]
+id = "msa-making-of"
+title = "Imaginative Prompting: most-satisfying-animation rework brief (CC BY 4.0)"
+url = "https://github.com/Imaginative-Prompting/most-satisfying-animation/blob/main/brief/MAKING-OF-REWORK.md"
+about = "spoken narration written for one-pass listening, reading aloud, and spotting mechanical AI-ism patterns"
+
+[[source]]
+id = "wegoplace-guides"
+title = "NeedWright LLC: wegoplace MCP writing guides (MIT)"
+url = "https://github.com/Imaginative-Prompting/wegoplace/tree/main/src/mcp/guides"
+about = "item-specific why test, honest uncertainty for unconfirmed facts, change summaries without raw command names, and non-redundant titles"
+
+[[source]]
+id = "wegoplace-talk"
+title = "NeedWright LLC: wegoplace assistant step wording (MIT)"
+url = "https://github.com/Imaginative-Prompting/wegoplace/blob/main/src/assistant/talk.js"
+about = "plain-language live assistant step summaries"
+
+[[source]]
+id = "wegoplace-refusals"
+title = "NeedWright LLC: wegoplace API refusals (MIT)"
+url = "https://github.com/Imaginative-Prompting/wegoplace/blob/main/tools/refusals.mjs"
+about = "actionable plain-word refusals stating what failed and what is accepted"
+
+[[source]]
+id = "wegoplace-access"
+title = "NeedWright LLC: wegoplace non-disclosing access refusals (MIT)"
+url = "https://github.com/Imaginative-Prompting/wegoplace/tree/main/src/trips"
+about = "uniform non-disclosing refusals for missing, expired, revoked, or unauthorized records (access.js, links.js) while keeping safe recovery wording"
+
+[[source]]
+id = "fleet-copy"
+title = "Imaginative Prompting: fleet app string catalogue (MIT)"
+url = "https://github.com/Imaginative-Prompting/fleet/blob/main/web/copy.js"
+about = "centralized plain-word UI copy, honest dropped-connection wording, and no internal jargon"
