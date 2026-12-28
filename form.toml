@@ -1,0 +1,605 @@
+# What can be decided for tones. The layout is described in cds/docs/LAYOUT.md.
+contract = 1
+category = "tone"
+shape = "fields"
+about = "How prose is written: essence, stance, address, prose craft, lexicon, and tone-bearing mechanics. Spoken delivery is voice (cdsv); jokes and taboos are humour (cdsh)."
+
+[[group]]
+id = "essence"
+about = "What makes this tone recognisable at once. Filling this group alone gives a usable entry."
+
+[[group]]
+id = "stance"
+about = "How the writer stands toward the reader, the subject, and certainty."
+
+[[group]]
+id = "address"
+about = "Who speaks, who is spoken to, and in which language variant."
+
+[[group]]
+id = "craft"
+about = "Sentence architecture, rhythm, length, grammatical voice, and tense."
+
+[[group]]
+id = "lexicon"
+about = "Word register, concreteness, figurative language, contractions, and substitutions."
+
+[[group]]
+id = "mechanics"
+about = "Punctuation habits and letter casing that readers feel as tone."
+
+# --- essence ---
+
+[[field]]
+id = "character"
+group = "essence"
+about = "The few adjectives that fit this writing tone, the strongest first (VOICE.md: personality.traits)."
+type = "list"
+identity = true
+check = "model"
+source = ["nng-tone", "mailchimp-voice", "voice-md"]
+
+[[field]]
+id = "signature"
+group = "essence"
+about = "The one writing habit, syntactic turn, or rhythm by which a reader would recognise this tone among a hundred."
+type = "text"
+identity = true
+check = "person"
+source = ["stylometry", "pastiche"]
+
+[[field]]
+id = "never"
+group = "essence"
+about = "What this tone must never be, do, or say: banned attitudes, rhetorical moves, or forbidden words and clichés (VOICE.md: lexicon.forbidden)."
+type = "list"
+identity = true
+check = "model"
+source = ["google-tone", "orwell-english", "voice-md"]
+
+# --- stance ---
+
+[[field]]
+id = "formality"
+group = "stance"
+about = "How formal or casual the wording and grammar are; register (NN/g: formal vs. casual; VOICE.md: register.formality; Text Style Transfer: Formality; Gemini)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["nng-tone", "mailchimp-voice", "google-tone", "voice-md", "tst-survey", "gemini-prompt"]
+values = [
+  { id = "formal", about = "full grammar, no slang, deliberate distance" },
+  { id = "neutral", about = "standard plain prose; neither stiff nor chatty" },
+  { id = "conversational", about = "natural everyday wording as in calm speech" },
+  { id = "casual", about = "relaxed, informal phrasing and colloquial turns" },
+]
+
+[[field]]
+id = "warmth"
+group = "stance"
+about = "How close or detached the writer feels toward the reader (Microsoft, Mailchimp)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["ms-voice", "mailchimp-voice"]
+values = [
+  { id = "detached", about = "clinical, impersonal, kept at arm's length" },
+  { id = "neutral", about = "even and polite without personal warmth" },
+  { id = "warm", about = "friendly, encouraging, on the reader's side" },
+  { id = "empathetic", about = "gentle and reassuring; acknowledges feeling or difficulty" },
+]
+
+[[field]]
+id = "enthusiasm"
+group = "stance"
+about = "How dry and matter-of-fact or upbeat and enthusiastic the writing sounds (NN/g: matter-of-fact vs. enthusiastic)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["nng-tone", "google-tone"]
+values = [
+  { id = "matter-of-fact", about = "dry, steady, strictly informative; no cheer or hype" },
+  { id = "measured", about = "engaged and lively without pushing excitement" },
+  { id = "enthusiastic", about = "upbeat, energetic, visibly excited" },
+]
+
+[[field]]
+id = "respect"
+group = "stance"
+about = "How deferential or irreverent the writing is toward its subject and reader (NN/g: respectful vs. irreverent; Text Style Transfer: politeness)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["nng-tone", "tst-survey"]
+values = [
+  { id = "deferential", about = "careful, ceremonial, treating subject and reader with high regard" },
+  { id = "respectful", about = "considerate and serious about the reader's situation" },
+  { id = "candid", about = "plain-dealing, unceremonious, peer-to-peer" },
+  { id = "irreverent", about = "cheeky or mocking of conventions without insulting the reader" },
+]
+
+[[field]]
+id = "directness"
+group = "stance"
+about = "How fast the writing gets to the point and how much cushioning it uses (Microsoft, Google, Plain Language, Gemini Verbosity)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["ms-voice", "google-tone", "plain-language", "gemini-prompt"]
+values = [
+  { id = "terse", about = "bare minimum of words; no preamble or transitions" },
+  { id = "direct", about = "leads with the main point and cuts filler while keeping full sentences" },
+  { id = "cushioned", about = "softens requests or bad news with context, transitions, and politeness" },
+]
+
+[[field]]
+id = "certainty"
+group = "stance"
+about = "How cautiously or decisively claims are stated (epistemic hedging vs. unqualified assertion)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["hedging"]
+values = [
+  { id = "assertive", about = "unqualified statements and clear imperatives without hedging" },
+  { id = "balanced", about = "states established facts plainly and qualifies uncertain claims" },
+  { id = "hedged", about = "uses cautious modifiers such as may, suggests, or appears to mark uncertainty" },
+]
+
+# --- address ---
+
+[[field]]
+id = "speaker"
+group = "address"
+about = "Grammatical person used for the writer or organisation (Google)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["google-person"]
+values = [
+  { id = "first-plural", about = "we, us, our" },
+  { id = "first-singular", about = "I, me, my" },
+  { id = "brand-third", about = "refers to the author or organisation by name in the third person" },
+  { id = "impersonal", about = "no self-reference; focuses on the subject or system" },
+]
+
+[[field]]
+id = "reader"
+group = "address"
+about = "Grammatical person used to address the reader (Google)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["google-person"]
+values = [
+  { id = "second-person", about = "you, your, and imperative commands" },
+  { id = "third-person", about = "the user, the reader, one" },
+  { id = "impersonal", about = "avoids addressing a reader directly" },
+]
+
+[[field]]
+id = "address-form"
+group = "address"
+about = "Familiar or polite second-person pronoun treatment in languages that distinguish them, such as German du vs. Sie or French tu vs. vous (VOICE.md: language.treatment); omit when not applicable."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["tv-distinction", "voice-md"]
+values = [
+  { id = "familiar", about = "informal second person (du, tu, tú)" },
+  { id = "polite", about = "formal second person (Sie, vous, usted)" },
+]
+
+[[field]]
+id = "language-tag"
+group = "address"
+about = "BCP 47 language and spelling variant, such as en-GB, en-US, or de-DE; multilingual entries leave this unset at the root and set it on locale sublevels."
+type = "text"
+identity = false
+check = "code"
+source = ["bcp47"]
+
+# --- craft ---
+
+[[field]]
+id = "sentence-structure"
+group = "craft"
+about = "Whether clauses are placed side by side or nested in subordinate hierarchies (parataxis vs. hypotaxis)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["parataxis"]
+values = [
+  { id = "paratactic", about = "short, flat clauses side by side; minimal subordination" },
+  { id = "mixed", about = "balances direct independent clauses with brief subordinate clauses" },
+  { id = "hypotactic", about = "nested subordinate clauses spelling out cause, condition, and qualification" },
+]
+
+[[field]]
+id = "sentence-rhythm"
+group = "craft"
+about = "How much sentence length varies from sentence to sentence (measured by sentence_length_sd in Vale: metric)."
+type = "choice"
+open = false
+identity = true
+check = "code"
+source = ["vale-metric", "stylometry"]
+values = [
+  { id = "steady", about = "sentences stay close to the target length; even cadence" },
+  { id = "varied", about = "mixes short lines with longer sentences for deliberate pace shifts" },
+]
+
+[[field]]
+id = "sentence-length"
+group = "craft"
+about = "Target average sentence length in words (W3C WCAG 3.1.5, Microsoft, Vale: metric)."
+type = "number"
+unit = "words"
+min = 1
+identity = false
+check = "code"
+source = ["wcag-reading", "ms-voice", "vale-metric"]
+
+[[field]]
+id = "paragraph-length"
+group = "craft"
+about = "Maximum sentences per paragraph before breaking or listing (W3C COGA, Vale: metric)."
+type = "number"
+unit = "sentences"
+min = 1
+identity = false
+check = "code"
+source = ["w3c-coga", "vale-metric"]
+
+[[field]]
+id = "grammatical-voice"
+group = "craft"
+about = "Active or passive grammatical voice (Plain Language, Mailchimp, W3C COGA, Orwell)."
+type = "choice"
+open = false
+identity = false
+check = "model"
+source = ["plain-language", "mailchimp-grammar", "w3c-coga", "orwell-english"]
+values = [
+  { id = "active", about = "subject performs the action; passive only when the actor is unknown or irrelevant" },
+  { id = "mixed", about = "active and passive chosen for emphasis or convention" },
+  { id = "passive", about = "focuses on the action or object rather than the actor" },
+]
+
+[[field]]
+id = "tense"
+group = "craft"
+about = "Default verb tense for stating how things work or happen (Google, Plain Language, W3C COGA)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["google-tense", "plain-language", "w3c-coga"]
+values = [
+  { id = "present", about = "simple present tense wherever facts hold now" },
+  { id = "past", about = "past tense (reports, histories, post-mortems)" },
+  { id = "future", about = "future or conditional framing (proposals, forecasts)" },
+]
+
+# --- lexicon ---
+
+[[field]]
+id = "vocabulary"
+group = "lexicon"
+about = "Audience word register: everyday words versus specialist or literary diction (W3C COGA, WCAG 3.1.5, Plain Language; Text Style Transfer: simplification)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["w3c-coga", "wcag-reading", "plain-language", "tst-survey"]
+values = [
+  { id = "everyday", about = "common, everyday words; explain any necessary term" },
+  { id = "technical", about = "precise specialist or domain terminology, assuming a practitioner" },
+  { id = "literary", about = "varied, evocative diction" },
+]
+
+[[field]]
+id = "concreteness"
+group = "lexicon"
+about = "Preference for concrete physical words and short verbs versus abstract or Latinate nouns (Orwell)."
+type = "choice"
+open = false
+identity = true
+check = "model"
+source = ["orwell-english"]
+values = [
+  { id = "concrete", about = "physical, specific words and plain verbs over nominalizations" },
+  { id = "balanced", about = "mixes concrete wording with abstract terms where exactness needs them" },
+  { id = "abstract", about = "conceptual, nominalized, or Latinate diction" },
+]
+
+[[field]]
+id = "figurative-language"
+group = "lexicon"
+about = "How freely metaphors, idioms, and figurative expressions are used (W3C COGA, Google)."
+type = "choice"
+open = false
+identity = false
+check = "model"
+source = ["w3c-coga", "google-tone"]
+values = [
+  { id = "literal", about = "plain, literal meaning; avoid idioms, metaphors, and cultural references" },
+  { id = "light", about = "occasional plain metaphors where they clarify" },
+  { id = "figurative", about = "metaphors, imagery, and idioms welcome" },
+]
+
+[[field]]
+id = "contractions"
+group = "lexicon"
+about = "Optional stylistic contractions such as English don't, we're, or it's; omit for languages where elisions are obligatory (e.g. German im, French l') and specify colloquial elisions in words.md (Mailchimp, Microsoft, VOICE.md, Vale: metric)."
+type = "choice"
+open = false
+identity = false
+check = "code"
+source = ["mailchimp-grammar", "ms-voice", "vale-metric", "voice-md"]
+values = [
+  { id = "never", about = "write words out in full" },
+  { id = "allowed", about = "use contractions where natural" },
+  { id = "preferred", about = "prefer contractions over uncontracted pairs" },
+]
+
+[[field]]
+id = "prefer-words"
+group = "lexicon"
+about = "Preferred word-swap pairs and canonical term casing in the form 'avoid -> prefer', e.g. 'utilize -> use' or 'github -> GitHub'; the left-hand side matches case-insensitively except when the token already equals the right-hand side (Vale: substitution; VOICE.md: lexicon.protected_terms)."
+type = "list"
+identity = true
+check = "code"
+source = ["vale-substitution", "voice-md"]
+
+# --- mechanics ---
+
+[[field]]
+id = "aside-marks"
+group = "mechanics"
+about = "Allowlist of signature punctuation marks used for parenthetical asides or clause joins (unlisted marks are avoided so code can verify count = 0); [\"none\"] stands alone and may not be combined with other values (stylometry, Vale: metric, Mailchimp)."
+type = "choices"
+open = true
+identity = true
+check = "code"
+source = ["vale-metric", "stylometry", "mailchimp-grammar"]
+values = [
+  { id = "none", about = "avoids dashes, parentheses, and semicolons; starts a new sentence instead" },
+  { id = "em-dashes", about = "uses em-dashes for asides and sharp turns" },
+  { id = "en-dashes", about = "uses spaced en-dashes for asides, common in British and German-language prose" },
+  { id = "parentheses", about = "uses parentheses for quiet asides and clarifications" },
+  { id = "semicolons", about = "links balanced clauses with semicolons" },
+]
+
+[[field]]
+id = "heading-case"
+group = "mechanics"
+about = "Written letter capitalization for headings; typographic styling and label fonts belong to brand (cdsb) and looks (cdsl) (Microsoft, Mailchimp, VOICE.md, Vale: capitalization)."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["ms-voice", "mailchimp-grammar", "vale-capitalization", "voice-md"]
+values = [
+  { id = "sentence", about = "capitalize only the first word and proper nouns" },
+  { id = "title-ap", about = "Associated Press title case" },
+  { id = "title-chicago", about = "Chicago Manual of Style title case" },
+  { id = "upper", about = "ALL CAPS" },
+]
+
+[[field]]
+id = "list-use"
+group = "mechanics"
+about = "Whether running prose stays in continuous paragraphs or breaks into bulleted/numbered lists (Anthropic)."
+type = "choice"
+open = false
+identity = false
+check = "model"
+source = ["anthropic-bp"]
+values = [
+  { id = "prose-only", about = "continuous paragraphs; avoid bulleted or numbered lists" },
+  { id = "selective", about = "flowing prose by default; lists only for discrete items" },
+  { id = "list-heavy", about = "breaks steps, comparisons, and points into lists" },
+]
+
+[[field]]
+id = "emphasis"
+group = "mechanics"
+about = "Allowlist of inline emphasis forms permitted inside running prose (unlisted forms are avoided so code can verify count = 0); [\"none\"] stands alone and may not be combined with other values (VOICE.md: formatting.emphasis; Anthropic)."
+type = "choices"
+open = false
+identity = false
+check = "code"
+source = ["voice-md", "anthropic-bp"]
+values = [
+  { id = "none", about = "plain text without bold, italics, or all-caps emphasis" },
+  { id = "italics", about = "italic emphasis permitted in prose" },
+  { id = "bold", about = "bold emphasis permitted for key terms or lead-ins" },
+  { id = "all-caps", about = "all-caps emphasis permitted in prose" },
+]
+
+[[field]]
+id = "exclamation-marks"
+group = "mechanics"
+about = "Use of exclamation marks (Google, VOICE.md, Vale: metric)."
+type = "choice"
+open = false
+identity = false
+check = "code"
+source = ["google-tone", "vale-metric", "voice-md"]
+values = [
+  { id = "never", about = "none at all" },
+  { id = "rare", about = "at most once in a piece" },
+  { id = "free", about = "used wherever emphasis fits" },
+]
+
+[[field]]
+id = "emoji"
+group = "mechanics"
+about = "Use of emoji in running text or headings (Mailchimp, VOICE.md)."
+type = "choice"
+open = false
+identity = false
+check = "code"
+source = ["mailchimp-grammar", "voice-md"]
+values = [
+  { id = "never", about = "none" },
+  { id = "rare", about = "used infrequently, at most as a light marker" },
+  { id = "free", about = "welcome as part of the voice" },
+]
+
+# --- sources ---
+
+[[source]]
+id = "wcag-reading"
+title = "W3C WCAG 2.2: Understanding Success Criterion 3.1.5 Reading Level"
+url = "https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html"
+about = "lower secondary education reading level, short common words, short sentences, per-language assessment"
+
+[[source]]
+id = "w3c-coga"
+title = "W3C COGA: Making Content Usable for People with Cognitive and Learning Disabilities"
+url = "https://www.w3.org/TR/coga-usable/"
+about = "Objective 3 Clear Language: common words, simple tense, active voice, literal language, short chunks"
+
+[[source]]
+id = "plain-language"
+title = "Digital.gov Plain Language Guide: Writing for understanding"
+url = "https://digital.gov/guides/plain-language/writing"
+about = "active voice, present tense, avoiding hidden verbs, shorter words and short sections"
+
+[[source]]
+id = "bcp47"
+title = "IETF BCP 47 (RFC 5646): Tags for Identifying Languages"
+url = "https://www.rfc-editor.org/rfc/rfc5646.html"
+about = "language, script, and region subtags for regional dialects and spelling variants such as en-GB, en-US, de-DE"
+
+[[source]]
+id = "nng-tone"
+title = "Nielsen Norman Group: The Four Dimensions of Tone of Voice"
+url = "https://www.nngroup.com/articles/tone-of-voice-dimensions/"
+about = "formal vs. casual, serious vs. funny, respectful vs. irreverent, matter-of-fact vs. enthusiastic"
+
+[[source]]
+id = "mailchimp-voice"
+title = "Mailchimp Content Style Guide: Voice and Tone"
+url = "https://styleguide.mailchimp.com/voice-and-tone/"
+about = "enduring voice vs. situational tone, plainspoken clarity, active voice"
+
+[[source]]
+id = "mailchimp-grammar"
+title = "Mailchimp Content Style Guide: Grammar and Mechanics"
+url = "https://styleguide.mailchimp.com/grammar-and-mechanics/"
+about = "contractions, capitalization, emoji, dashes, active voice"
+
+[[source]]
+id = "google-tone"
+title = "Google Developer Documentation Style Guide: Voice and tone"
+url = "https://developers.google.com/style/tone"
+about = "conversational register, avoiding placeholder phrases, figurative language/metaphors, and exclamation marks; neither super-entertaining nor super-dry"
+
+[[source]]
+id = "google-person"
+title = "Google Developer Documentation Style Guide: Second person and first person"
+url = "https://developers.google.com/style/person"
+about = "addressing the reader as you, imperative mood, careful use of we, third person"
+
+[[source]]
+id = "google-tense"
+title = "Google Developer Documentation Style Guide: Present tense"
+url = "https://developers.google.com/style/tense"
+about = "using present tense for general behavior and reserving future tense for truly future actions"
+
+[[source]]
+id = "ms-voice"
+title = "Microsoft Writing Style Guide: Microsoft's brand voice"
+url = "https://learn.microsoft.com/en-us/style-guide/brand-voice-above-all-simple-human"
+about = "warmth, crispness, getting to the point fast, contractions, sentence-style capitalization"
+
+[[source]]
+id = "vale-capitalization"
+title = "Vale Documentation: capitalization"
+url = "https://docs.vale.sh/checks/capitalization"
+about = "sentence case, AP title case, Chicago title case, upper case"
+
+[[source]]
+id = "vale-substitution"
+title = "Vale Documentation: substitution"
+url = "https://docs.vale.sh/checks/substitution"
+about = "mapping avoided words and phrases to preferred replacements"
+
+[[source]]
+id = "vale-metric"
+title = "Vale Documentation: metric"
+url = "https://docs.vale.sh/checks/metric"
+about = "automated counts and formulas over words, sentences, sentence_length_sd, contractions, em_dashes, parentheses, semicolons, and exclamations"
+
+[[source]]
+id = "tv-distinction"
+title = "Wikipedia: T–V distinction"
+url = "https://en.wikipedia.org/wiki/T%E2%80%93V_distinction"
+about = "contextual use of familiar vs. polite second-person pronouns (tu/vos, du/Sie)"
+
+[[source]]
+id = "hedging"
+title = "Wikipedia: Hedge (linguistics)"
+url = "https://en.wikipedia.org/wiki/Hedge_(linguistics)"
+about = "epistemic modality and cautious phrasing versus unqualified assertion"
+
+[[source]]
+id = "stylometry"
+title = "Wikipedia: Stylometry"
+url = "https://en.wikipedia.org/wiki/Stylometry"
+about = "writer invariants: function words, punctuation patterns, and sentence-length distribution"
+
+[[source]]
+id = "parataxis"
+title = "Wikipedia: Parataxis"
+url = "https://en.wikipedia.org/wiki/Parataxis"
+about = "juxtaposed flat clauses (parataxis) versus nested subordinate clauses (hypotaxis)"
+
+[[source]]
+id = "pastiche"
+title = "Wikipedia: Pastiche"
+url = "https://en.wikipedia.org/wiki/Pastiche"
+about = "imitation and eclectic recombination of stylistic traits into a coherent whole"
+
+[[source]]
+id = "orwell-english"
+title = "George Orwell: Politics and the English Language"
+url = "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/"
+about = "concrete vs. abstract diction, Anglo-Saxon vs. pretentious Latinate words, active voice, and cutting clichés"
+
+[[source]]
+id = "voice-md"
+title = "VOICE.md Format Specification (efeoncepro/voice.md)"
+url = "https://raw.githubusercontent.com/efeoncepro/voice.md/main/docs/spec.md"
+about = "machine-readable brand voice tokens: personality.traits, register, language.treatment, protected_terms, forbidden, emphasis, and case"
+
+[[source]]
+id = "tst-survey"
+title = "Deep Learning for Text Style Transfer: A Survey (Jin et al., arXiv:2011.00416)"
+url = "https://arxiv.org/html/2011.00416"
+about = "text attribute taxonomy (Section 2.3): Formality, Politeness, Authorship, and Simplicity"
+
+[[source]]
+id = "anthropic-bp"
+title = "Anthropic: Prompting best practices"
+url = "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+about = "controlling prose paragraphs vs. bulleted lists and bold/italics formatting, positive instructions, and few-shot examples"
+
+[[source]]
+id = "gemini-prompt"
+title = "Google AI Studio: Prompt design strategies"
+url = "https://aistudio.google.com/docs/prompting-strategies.md"
+about = "response format constraints, Verbosity and Tone controls in constraints blocks, and consistently formatted few-shot examples"
