@@ -8,7 +8,7 @@
 - **Humour** (`cdsh`): joke mechanism, sharpness, target, taboos.
 - **Voices** (`cdsv`): spoken acoustics (pitch, pace, breath, pauses).
 - **Stories** (`cdss`), **Outlines** (`cdso`): plot/focalization (`cdss`), structure/budgets (`cdso`).
-- **Layout** (`cdsl`, `cdsp`, `cdsd`, `cdsu`), **Generators**: grids, UI, model/tool choice.
+- **Layout** (`cdsl`, `cdsp`, `cdsd`, `cdsu`), **Generators (`cgs*`)**: grids, UI, model/tool choice.
 
 ## 2. Where to start
 
@@ -106,4 +106,4 @@ emoji = "never"
 
 - **Adopted:** `VOICE.md` (`efeoncepro/voice.md`, Apache-2.0), Vale (`vale-cli/vale`, MIT), NN/g, Microsoft/Google/Mailchimp guides, W3C COGA & WCAG 2.2 SC 3.1.5, Digital.gov Plain Language, IETF RFC 5646, Text Style Transfer (`arXiv:2011.00416`), stylometry, parataxis/pastiche, Orwell, `one-shot` (`craft/lyric.md`, `pipeline/1-lyric.md`, `tools/lyric.py`, `tendencies.md`, MIT), `most-satisfying-animation` (`brief/{BRIEF,MAKING-OF-REWORK}.md`, CC BY 4.0), `wegoplace` (`tools/refusals.mjs`, `src/trips/{access,links}.js`, `src/assistant/talk.js`, `src/mcp/guides/`, MIT), `fleet` (`web/copy.js`, MIT).
 - **Prompting guides:** Anthropic, OpenAI, Google AI Studio (Gemini), Meta Llama, Mistral, PromptingGuide.ai (`list-use`, `emphasis`).
-- **Departs:** `VOICE.md` `beliefs[]` and brand character belong to `cdsb`; `audiences[]` and surface limits to `cdso`, `cdsd`, `cdsp`, sublevels; `treatment` broadened to `address-form`; joke craft to `cdsh`; speech timing to `cdsv`/`cdsq`; check tools to `cdsq`; model syntax to model profiles. ISO 24495-1 returned HTTP 403 and was not cited.
+- **Departs:** `VOICE.md` `beliefs[]` and brand character belong to `cdsb`; `audiences[]` and surface limits to `cdso`, `cdsd`, `cdsp`, sublevels; `treatment` broadened to `address-form`; joke craft to `cdsh`; speech timing to `cdsv`/`cdsq`; check tools to `cdsq`; model syntax to `cai`. ISO 24495-1 returned HTTP 403 and was not cited.
